@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Postar Desenho - Flora Arte</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo-space"> <!-- Espaço reservado para a logo pequena -->
+      <img src="logo-pequena.jpg" alt="Logo Flora Arte" class="logo"> <!-- Imagem da logo pequena -->
+    </div>
+    <nav>
+      <a href="principal.html">Início</a>
+      <a href="postagens.html">Postagens</a>
+      <a href="#" onclick="logout()">Sair</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>Postar desenho</h2>
+    <form onsubmit="postar(); return false;">
+      <input type="file" id="imagem" accept="image/*" required>
+      <textarea id="descricao" placeholder="Escreva uma descrição (opcional)..."></textarea>
+      <button type="submit">Postar</button>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

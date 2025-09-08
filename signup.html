@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Criar Conta - Flora Arte</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo-space"> <!-- Espaço reservado para a logo pequena -->
+      <img src="logo-pequena.jpg" alt="Logo Flora Arte" class="logo"> <!-- Imagem da logo pequena -->
+    </div>
+    <nav> <!-- navegação -->
+      <a href="login.html">Login</a> <!-- Link para a página de login -->
+      <a href="index.html">Voltar</a> <!-- Link para a página inicial -->
+    </nav>
+  </header>
+  <main class="container">
+    <h1> Criar Conta </h1>
+    <input type="text" id="newName" placeholder="Nome">
+    <input type="text" id="newUser" placeholder="Nome de usuário">
+    <input type="email" id="newEmail" placeholder="Email">
+    <input type="password" id="newPass" placeholder="Senha">
+    <input type="password" id="newPass2" placeholder="Confirme a senha">
+
+    <button onclick="signup()">Registrar</button>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Georgia", serif;
+  background-color: #f9ba84; /* fundo bege */
+  color: #2e1b47; /* roxo escuro */
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 5rem; /* aumenta o tamanho do h1 */
+  margin-bottom: 20px; /* margem inferior */
+}
+
+p {
+  margin-top: 20px; /* margem superior */
+}
+
+/* ===== HEADER ===== */
+header {
+  background-color: #fe6962; /* barra coral */
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-space .logo {
+  height: 60px; /* espaço reservado para logo pequena */
+}
+
+header nav a {
+  background-color: #f9ba84;
+  color: #2e1b47;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  margin-left: 10px;
+  font-size: 1.5rem;
+}
+
+header nav a:hover {
+  background-color: #f7c08c;
+}
+
+/* ===== CONTAINERS GERAIS ===== */
+
+.container {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #fe6962;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.home-container {
+  display: flex;               /* Coloca os elementos internos (texto e logo) lado a lado */
+  justify-content: space-between; /* Afasta os blocos para preencher horizontalmente o espaço disponível */
+  align-items: center;         /* Alinha verticalmente os blocos ao centro */
+  margin: 40px;                /* Espaçamento externo ao redor do container */
+  margin-left: 250px;
+  gap: 100px;                   /* Espaço entre os blocos internos */
+}
+
+/* Bloco do texto */
+.home-text {
+  flex: 1;                     /* Faz o bloco ocupar proporcionalmente metade do container */
+  background-color: #fe6962;   /* Cor de fundo coral */
+  min-width: 500px;            /* aumenta a largura mínima do bloco */
+  min-height: 300px;           /* aumenta a altura mínima do bloco */
+  color: #2e1b47 !important;              /* Cor do texto bege */
+  padding: 40px;               /* Espaçamento interno do bloco */
+  border-radius: 20px;         /* Cantos arredondados do bloco */
+  font-size: 1.5rem !important;           /* Tamanho da fonte do texto */
+  text-align: center;
+  line-height: 1.5;            /* Altura da linha para facilitar a leitura */
+}
+
+/* Bloco da logo */
+.home-logo {
+  flex: 1;                     /* Faz o bloco ocupar proporcionalmente metade do container */
+  min-width: 1000px;            /* aumenta a largura mínima do bloco */
+  min-height: 800px;           /* aumenta a altura mínima do bloco */
+  text-align: center;           /* Centraliza o conteúdo horizontalmente */
+  background-color: #f9ba84;   /* Fundo bege */
+  border-radius: 20px;          /* Cantos arredondados do bloco */
+  padding: 40px;               /* Espaçamento interno */
+}
+
+.logo-grande {
+  min-width: 600px;            /* aumenta a largura máxima da logo */
+  width: 100%;                 /* faz a logo ocupar todo o espaço disponível do bloco */
+  height: auto;                /* mantém a proporção da imagem */
+}
+
+.container {
+  max-width: 800px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+p {
+  margin-bottom: 30px;
+}
+
+.link-container {
+  margin: 15px 0;               /* espaço entre cada container */
+}
+
+.link-box {
+  display: block;               /* ocupa toda a largura disponível do container */
+  background-color: #f9ba84;    /* cor de fundo */
+  color: #fff;                  /* cor do texto */
+  padding: 20px;
+  border-radius: 15px;
+  text-decoration: none;
+  font-size: 1.3rem;
+  font-weight: bold;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.link-box:hover {
+  background-color: #f25c50;    /* cor ao passar o mouse */
+  transform: scale(1.05);       /* leve aumento ao passar o mouse */
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ===== TÍTULOS ===== */
+.container h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #2e1b47;
+}
+
+/* ===== FORMULÁRIOS ===== */
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  background-color: #f9ba84;
+  color: #2e1b47;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #2e1b47;
+  opacity: 0.7;
+}
+
+button {
+  background-color: #f9ba84;
+  color: #2e1b47;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background-color: #f7c08c;
+}
+
+/* ===== HOME (INDEX) ===== */
+.container.home {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: none;
+  box-shadow: none;
+}
+
+.home-text {
+  background-color: #fe6962;
+  color: #f9ba84;
+  padding: 20px;
+  border-radius: 20px;
+  max-width: 350px;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.home-logo .logo-grande {
+  max-width: 280px;
+}
+
+/* ===== PERFIL PRINCIPAL ===== */
+.container.perfil {
+  background-color: #fe6962;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 30px auto;
+  max-width: 900px;
+}
+
+.perfil-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #f9ba84;
+  margin-right: 15px;
+}
+
+.btn-mini {
+  background-color: #f9ba84;
+  color: #2e1b47;
+  padding: 6px 14px;
+  border-radius: 20px;
+  text-decoration: none;
+}
+
+/* ===== POSTS GRID ===== */
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.posts-grid .post-card {
+  background-color: #f9ba84;
+  border-radius: 15px;
+  padding: 10px;
+  text-align: center;
+}
+
+.posts-grid img {
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+/* ===== BOTÃO FLUTUANTE ===== */
+.btn-fab {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #fe6962;
+  color: #f9ba84;
+  font-size: 28px;
+  font-weight: bold;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+
+  

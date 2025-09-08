@@ -1,105 +1,27 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Login Flora Arte</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap');
-
-  body {
-    margin: 0;
-    background-color: #f8b87c;
-    font-family: 'Playfair Display', serif;
-    color: #4a3150;
-  }
-  header {
-    background-color: #c14a62;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 30px;
-  }
-  .logo {
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 1;
-  }
-  .logo span {
-    display: block;
-    font-size: 16px;
-    margin-top: -10px;
-  }
-  .create-account-btn {
-    background-color: #f8b87c;
-    color: #4a3150;
-    font-size: 18px;
-    font-weight: 600;
-    padding: 8px 20px;
-    border-radius: 20px;
-    border: none;
-    cursor: pointer;
-  }
-  main {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: calc(100vh - 60px);
-  }
-  .login-box {
-    background-color: #ff6d6a;
-    border-radius: 30px;
-    width: 400px;
-    padding: 40px 30px;
-    text-align: center;
-  }
-  .login-box h1 {
-    margin: 0 0 30px 0;
-    font-size: 48px;
-    font-weight: 700;
-    color: #4a3150;
-  }
-  input[type="text"],
-  input[type="password"] {
-    width: 100%;
-    background-color: #f8b87c;
-    border: none;
-    border-radius: 20px;
-    padding: 12px 20px;
-    margin: 10px 0;
-    font-size: 18px;
-    color: #4a3150;
-    outline: none;
-  }
-  input::placeholder {
-    color: #9c7c65;
-  }
-  .forgot-password {
-    color: #4a3150;
-    font-size: 14px;
-    margin-top: 15px;
-  }
-  .forgot-password a {
-    color: #4a3150;
-    text-decoration: underline;
-    cursor: pointer;
-  }
-</style>
+  <meta charset="UTF-8">
+  <title>Login - Flora Arte</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div class="logo">Flora <span>arte</span></div>
-  <button class="create-account-btn">Criar conta</button>
-</header>
-<main>
-  <div class="login-box">
-    <h1>Login</h1>
-    <input type="text" placeholder="Nome de usuário" />
-    <input type="password" placeholder="Senha" />
-    <div class="forgot-password">
-      Esqueceu sua senha? <a href="#">Clique aqui</a>
+  <header>
+    <div class="logo-space"> <!-- Espaço reservado para a logo pequena -->
+      <img src="logo-pequena.jpg" alt="Logo Flora Arte" class="logo"> <!-- Imagem da logo pequena -->
     </div>
-  </div>
-</main>
+    <nav> <!-- navegação -->
+      <a href="signup.html">Criar conta</a> <!-- Link para a página de cadastro -->
+      <a href="index.html">Voltar</a> <!-- Link para a página inicial -->
+    </nav>
+  </header>
+  <main class="container">
+    <h1> Login </h1>
+    <input type="text" id="loginUser" placeholder="Nome de usuário">
+    <input type="password" id="loginPass" placeholder="Senha">
+    <button onclick="login()">Entrar</button>
+    <p><a href="#">Esqueceu sua senha? Clique aqui</a></p>
+  </main>
+  <script src="script.js"></script>
 </body>
 </html>
