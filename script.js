@@ -60,7 +60,7 @@ function signup() {
   
     let reader = new FileReader();
     reader.onload = function(e) {
-      let imgData = e.target.result; // base64 da imagem
+      let imgData = e.target.result;
   
       let post = {
         imagem: imgData,
@@ -72,20 +72,63 @@ function signup() {
       let idx = users.findIndex(u => u.username === user.username);
   
       if (idx !== -1) {
+        if (!users[idx].posts) users[idx].posts = []; // garante o array
         users[idx].posts.unshift(post);
         localStorage.setItem("users", JSON.stringify(users));
         localStorage.setItem("loggedUser", JSON.stringify(users[idx]));
       }
   
-      alert("Desenho postado com sucesso!");
-      window.location.href = "postagens.html";
+      alert("Postagem criada com sucesso!");
+      window.location.href = "postagem.html";
     };
   
     reader.readAsDataURL(fileInput.files[0]);
   }
   
+  function desenhoanual() {
+    let fileInput = document.getElementById("imagem");
+    let desc = document.getElementById("descricao").value;
+    let user = JSON.parse(localStorage.getItem("loggedUser"));
+  
+    if (!user) {
+      alert("Você precisa estar logado para postar.");
+      return;
+    }
+  
+    if (!fileInput.files[0]) {
+      alert("Por favor, selecione uma imagem.");
+      return;
+    }
+  
+    let reader = new FileReader();
+    reader.onload = function(e) {
+      let imgData = e.target.result;
+  
+      let post = {
+        imagem: imgData,
+        descricao: desc || "",
+        data: new Date().toLocaleString()
+      };
+  
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      let idx = users.findIndex(u => u.username === user.username);
+  
+      if (idx !== -1) {
+        if (!users[idx].desenhos) users[idx].desenhos = []; // garante o array separado
+        users[idx].desenhos.unshift(post);
+        localStorage.setItem("users", JSON.stringify(users));
+        localStorage.setItem("loggedUser", JSON.stringify(users[idx]));
+      }
+  
+      alert("Desenho anual postado com sucesso!");
+    };
+  
+    reader.readAsDataURL(fileInput.files[0]);
+  }
+  
+  // Feed de postagens normais
   function carregarFeed() {
-    let feed = document.getElementById("feed");
+    let feed = document.getElementById("feed-postagens"); // bate com o HTML
     if (!feed) return;
   
     let user = JSON.parse(localStorage.getItem("loggedUser"));
@@ -110,14 +153,37 @@ function signup() {
     } else {
       feed.innerHTML = "<p>Você ainda não postou nenhum desenho.</p>";
     }
-  }  
+  }
   
-  // executa ao carregar a página
-  window.onload = () => {
-    carregarFeed();
-    carregarUsuario();
-  };
   
+  // Feed de desenhos anuais
+  function carregarFeedDesenhos() {
+    let feed = document.getElementById("feed-desenhos"); // bate com o HTML
+    if (!feed) return;
+  
+    let user = JSON.parse(localStorage.getItem("loggedUser"));
+    if (!user) {
+      feed.innerHTML = "<p>Você precisa estar logado para ver seus desenhos anuais.</p>";
+      return;
+    }
+  
+    feed.innerHTML = "";
+  
+    if (user.desenhos && user.desenhos.length > 0) {  // <- precisa salvar em outra lista, separada de posts
+      user.desenhos.forEach(p => {
+        let div = document.createElement("div");
+        div.classList.add("post-card");
+        div.innerHTML = `
+          <strong>${user.username}</strong> <span style="font-size:0.9em; opacity:0.7;">(${p.data})</span>
+          ${p.descricao ? `<p>${p.descricao}</p>` : ""}
+          <img src="${p.imagem}" alt="desenho postado" class="post-img">
+        `;
+        feed.appendChild(div);
+      });
+    } else {
+      feed.innerHTML = "<p>Você ainda não postou nenhum desenho anual.</p>";
+    }
+  }
   
   function carregarUsuario() {
     let user = JSON.parse(localStorage.getItem("loggedUser"));
@@ -129,6 +195,10 @@ function signup() {
   // Executa em páginas específicas
   window.onload = () => {
     carregarFeed();
+    carregarFeedDesenhos();
     carregarUsuario();
   };
+
+  
+  
   
